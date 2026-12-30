@@ -1,0 +1,76 @@
+/* Ordering layer for the Ooveva website. The local server adds this file; index.html itself is unchanged. */
+.rail{position:fixed;right:0;top:46%;z-index:15;display:grid;gap:8px;translate:0 -50%}
+.rail button{writing-mode:vertical-rl;min-width:46px;min-height:96px;padding:16px 0;display:grid;place-items:center;border-radius:12px 0 0 12px;background:#f8f1e2;color:#211d1a;font-weight:600;font-size:16px;box-shadow:0 4px 18px rgba(20,14,9,.3);transition:padding .2s}
+.rail button:hover{padding-right:6px}
+.rail #tableBtn{background:var(--accent);color:#fff}
+.rail button:focus-visible{outline:3px solid #211d1a;outline-offset:-6px}
+.intro-on .rail{visibility:hidden}
+
+.side{width:min(480px,100vw);height:100dvh;margin:0 0 0 auto;overflow:hidden}
+.side[open]{display:flex;flex-direction:column;animation-name:slide}
+.side .body{flex:1;overflow:auto;padding:0 24px 28px;overscroll-behavior:contain}
+.side h3{font-size:24px}
+.side .foot{padding:16px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--stone-2);background:var(--stone)}
+.side .btn{width:100%}
+
+.find{position:sticky;top:0;z-index:1;background:var(--paper);padding:16px 0 12px;margin-bottom:4px}
+.field{display:block;font-weight:600;font-size:15px}
+.field input,.field textarea,#orderNote{display:block;width:100%;margin-top:7px;min-height:48px;padding:12px 14px;font:400 16px/1.4 var(--sans);color:var(--char);background:#fff;border:1px solid #8d857a;border-radius:8px}
+.field textarea,#orderNote{min-height:78px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder,#orderNote::placeholder{color:#6f675d;opacity:1}
+.field small{font-weight:400;color:var(--char-2)}
+.chips{display:flex;gap:8px;overflow:auto;padding:12px 2px 2px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;box-shadow:inset 0 0 0 1.5px #8d857a}
+.chips button[aria-pressed=true]{background:var(--char);color:#fff;box-shadow:none}
+.group>h3{margin:22px 0 4px}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 16px;padding:16px 0;border-bottom:1px solid var(--stone-2)}
+.row img{width:76px;height:76px;border-radius:8px;object-fit:cover;grid-row:span 2}
+.row h4,.row p{margin:0}
+.row>div{min-height:0;height:auto;padding:0}
+.row h4{font:600 17px/1.3 var(--sans)}
+.row p{font-size:15px;color:var(--char-2);line-height:1.4}
+.row .end{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.row .add{width:auto;min-height:44px}
+.row .qty button{width:44px;height:44px}
+.row.out img{filter:grayscale(1);opacity:.6}
+.row .gone{min-height:44px;display:grid;place-items:center;color:var(--char-2)}
+.offer{background:var(--stone);border-radius:10px;padding:16px 18px;margin-top:14px}
+.offer b{display:block;font:400 21px/1.2 var(--serif)}
+.offer p{font-size:15.5px;margin-top:6px}
+.offer small{color:var(--char-2);font-size:14px}
+.none{padding:36px 0;color:var(--char-2)}
+
+#cFoot .btn{width:100%;margin-top:14px}
+#cFoot .bad,.bad{color:#9b1c12;font-weight:600;font-size:15px;margin-top:10px}
+.bad:empty{display:none}
+
+.placed{padding:20px 0;border-bottom:1px solid var(--stone-2)}
+.placed header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.placed ul{margin-top:8px;color:var(--char-2);font-size:15.5px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px;font-size:13.5px;font-weight:500;color:var(--char-2)}
+.steps li{min-width:0;border-top:5px solid var(--stone-2);padding-top:7px}
+.steps .on{border-color:var(--accent);color:var(--char)}
+.steps .now{font-weight:600}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.help .btn{padding:0 10px}
+
+#review{width:min(520px,100vw);max-height:100dvh;overflow:auto;margin:auto;border-radius:14px}
+#review .c-head{position:sticky;top:0;background:var(--paper);z-index:1}
+#review form,#review .done{display:grid;gap:22px;padding:22px 24px 28px}
+.stars{border:0;padding:0;margin:0}
+.stars legend{font-weight:600;padding:0}
+.stars div{display:flex;flex-direction:row-reverse;justify-content:flex-end;margin-left:-6px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{width:50px;height:50px;display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.stars svg{width:34px;fill:none;stroke:#7a5a22;stroke-width:1.6;stroke-linejoin:round}
+.stars input:checked~label svg,.stars label:hover svg,.stars label:hover~label svg{fill:#c08a2c}
+.stars input:focus-visible+label{outline:3px solid var(--char);outline-offset:-3px}
+.agree{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:15.5px;line-height:1.45;cursor:pointer}
+.agree input{width:24px;height:24px;margin:0;accent-color:#55602b}
+@media (max-width:759px){
+  .rail{top:auto;bottom:210px;translate:none}
+  .rail button{min-width:44px;min-height:84px;padding:12px 0;font-size:15px}
+  .side .body,.side .foot{padding-left:20px;padding-right:20px}
+  #review{border-radius:0;height:100dvh}
+}
+.rail [hidden]{display:none!important}
